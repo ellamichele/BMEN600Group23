@@ -1,0 +1,38 @@
+{
+  "verified_utc": "2026-11-29T21:24:04.565757+00:00",
+  "sources": {
+    "expression_archive": {
+      "url": "https://github.com/ellamichele/BMEN600Group23/releases/download/v1.0-data/gene_reads_GTEx.zip",
+      "sha256": "b5e3418a3b880796845a6bd5f7fd01f4856dfc97655bfb4fea6502c8721533b4"
+    },
+    "subject_metadata": {
+      "url": "https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SubjectPhenotypesDS.txt",
+      "sha256": "2313caeaaf3718ac8aead8c6b9eab92b3f613509cfe1a6f7b6286310a7200e73"
+    },
+    "sample_metadata": {
+      "url": "https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SampleAttributesDS.txt",
+      "sha256": "98c246b3855edf62cb050982a7ca50f3069d010624baea47ef84a9465900ca4b"
+    },
+    "sex_data_dictionary_reference": "https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SubjectPhenotypesDD.xlsx"
+  },
+  "sex_coding": {
+    "1": "male",
+    "2": "female"
+  },
+  "summary": {
+    "included_brain_regions": 12,
+    "expression_tissue_records": 3030,
+    "unique_expression_donors": 385,
+    "unique_female_donors": 106,
+    "unique_male_donors": 279,
+    "subject_metadata_rows": 981,
+    "duplicate_donor_region_records": 0,
+    "unmatched_expression_donor_records": 0,
+    "missing_sex_values": 0,
+    "invalid_sex_values": 0,
+    "unmatched_expression_sample_records": 0,
+    "mismatched_tissue_labels": 0
+  },
+  "all_12_regions_match_reported_table_1": true,
+  "notes": "Donors repeat across regions. Regional counts must not be summed to obtain unique people. No prediction model was fitted or changed."
+}

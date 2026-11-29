@@ -1,0 +1,13 @@
+region,female,male,total
+amygdala,52,129,181
+anterior_cingulate_cortex_ba24,56,177,233
+caudate_basal_ganglia,76,224,300
+cerebellar_hemisphere,75,202,277
+cerebellum,72,194,266
+cortex,75,195,270
+frontal_cortex_ba9,68,201,269
+hippocampus,65,190,255
+hypothalamus,64,193,257
+nucleus_accumbens_basal_ganglia,73,212,285
+putamen_basal_ganglia,61,193,254
+substantia_nigra,50,133,183
