@@ -1,69 +1,98 @@
 # Cross-region gene-expression prediction in brain tissue from held-out GTEx donors
 
-**BMEN 600 · Group 23**  
+**BMEN 600 — Group 23**  
 Arai Jenkins, Dianna Prawdzik, Ella Stokowski, and Jake Gibbs
 
 ## Research question
 
 **How accurately can gene expression in one human brain region predict expression in another in unseen GTEx donors, and how does predictive performance vary across region pairs?**
 
-When target-region measurements are unavailable, regional expression proxies could support transcriptomic research. We used ridge regression to compare six prediction directions across caudate/putamen, cortex/frontal cortex (BA9), and cerebellum/cerebellar hemisphere. Prediction performance was evaluated in donors excluded from model development.
+We used ridge regression to compare six prediction directions across three brain-region pairs. The goal was to assess regional expression proxies when direct target-region measurements are unavailable. Predictions were evaluated in donors excluded from model development.
 
 ## Repository files
 
 | File | Purpose |
-| --- | --- |
-| [GTEx_Final_Analysis_.ipynb](GTEx_Final_Analysis_.ipynb) | Complete preprocessing, modelling, evaluation, sensitivity analysis, and output generation. |
-| `README.md` | Dataset access, setup, reproduction steps, and output map. |
+|---|---|
+| [GTEx_Final_Analysis_.ipynb](GTEx_Final_Analysis_.ipynb) | Preprocessing, modelling, evaluation, sensitivity analysis, and figure generation. |
+| [verify_table1.py](verify_table1.py) | Reconstructs Table 1 sex counts using expression-sample identifiers and public metadata. |
+| [verification/](verification/) | Reconstructed counts and a verification report containing source links, hashes, and matching checks. |
+| `README.md` | Data access, setup, reproduction instructions, and output mapping. |
 
-The notebook filename includes an underscore before `.ipynb`. Generated files are saved in the runtime. The paper is submitted separately.
+The paper is submitted separately. Generated analysis files are saved in the runtime.
 
 ## Dataset and access
 
-We used GTEx V11 gene-read-count data, with 3,030 tissue records from 385 donors across 12 brain regions. Cervical spinal cord was excluded. Donors are independent cases and can contribute samples from multiple regions. Models use donor-matched region pairs.
+We used GTEx V11 gene-read-count data containing **3,030 tissue samples from 385 unique donors across 12 brain regions**. Cervical spinal cord was excluded. One donor is the independent case and may contribute samples from several regions.
 
-- Official source: [GTEx bulk tissue expression downloads](https://gtexportal.org/home/downloads/adult-gtex/bulk_tissue_expression).
-- Exact input: [gene_reads_GTEx.zip](https://github.com/ellamichele/BMEN600Group23/releases/download/v1.0-data/gene_reads_GTEx.zip), release `v1.0-data`.
-- SHA-256: `b5e3418a3b880796845a6bd5f7fd01f4856dfc97655bfb4fea6502c8721533b4`.
+- [Official GTEx expression downloads](https://gtexportal.org/home/downloads/adult-gtex/bulk_tissue_expression)
+- [Exact input archive: gene_reads_GTEx.zip](https://github.com/ellamichele/BMEN600Group23/releases/download/v1.0-data/gene_reads_GTEx.zip)
+- Release: `v1.0-data`
+- SHA-256: `b5e3418a3b880796845a6bd5f7fd01f4856dfc97655bfb4fea6502c8721533b4`
 
-Processed counts and de-identified annotations are open access. Raw sequences and full donor metadata require separate authorization. The [GTEx licence](https://gtexportal.org/home/license) requires acknowledgement, prohibits implying endorsement, and requires current redistributed data or clear disclosure that the version differs from current data.
+Processed counts and public annotations do not require controlled-access authorization. Raw sequences and full donor metadata require separate authorization. Redistribution follows the [GTEx licence](https://gtexportal.org/home/license), including source acknowledgement, identification of the distributed version, and no implication of GTEx endorsement.
 
 ## Software and setup
 
-Use Google Colab with a Python CPU runtime. Required packages are NumPy, pandas, SciPy, scikit-learn, Matplotlib, Requests, threadpoolctl, and IPython. If packages are missing, run this before the imports:
+Use a Google Colab Python CPU runtime. Required packages are NumPy, pandas, SciPy, scikit-learn, Matplotlib, Requests, threadpoolctl, and IPython.
+
+If needed, install them before running the imports:
 
 ```python
 %pip install numpy pandas scipy scikit-learn matplotlib requests threadpoolctl ipython
 ```
 
-This command installs unpinned packages. The notebook prints active versions and exports exact versions to `requirements.txt` and `audit/run_manifest.json`. Retain these records with the results. The saved execution records Python 3.13.18 and scikit-learn 1.6.1.
+This installs unpinned versions. The notebook prints active versions and exports exact versions to `requirements.txt` and `audit/run_manifest.json`. The saved execution records Python 3.13.18 and scikit-learn 1.6.1.
 
 ## Run the analysis
 
-1. Open the [notebook in Colab](https://colab.research.google.com/github/ellamichele/BMEN600Group23/blob/main/GTEx_Final_Analysis_.ipynb).
+1. Open [GTEx_Final_Analysis_.ipynb in Colab](https://colab.research.google.com/github/ellamichele/BMEN600Group23/blob/main/GTEx_Final_Analysis_.ipynb).
 2. Connect to a CPU runtime and select **Runtime → Run all**.
-3. The notebook downloads and verifies the archive. If downloading fails, upload the exact archive linked above to `/content/gene_reads_GTEx.zip`, then rerun from the verification cell.
-4. Confirm Section 5 reports `All 60 evaluations complete; donor separation and reciprocal matching verified.` Allow the remaining cells to finish.
-5. Download the archives and save the executed notebook. Colab runtime files are temporary.
+3. The notebook downloads and verifies the archive. If downloading fails, upload it to `/content/gene_reads_GTEx.zip` and rerun the verification cell.
+4. Confirm Section 5 reports `All 60 evaluations complete; donor separation and reciprocal matching verified.`
+5. Let the remaining cells finish, then download the results and save the executed notebook.
 
-Results are written to `/content/gtex_arai_results/`. Five repeated 80/20 donor holdouts use seeds 42, 142, 242, 342, and 442, with three-fold internal cross-validation. Gene selection and scaling use training donors. Seed 42 is the reference split. The common-target analysis evaluates sensitivity to target-gene selection.
+Results use `/content/gtex_arai_results/`. Five repeated 80/20 donor holdouts use seeds 42, 142, 242, 342, and 442, with three-fold internal cross-validation. Gene selection and scaling use training donors. Seed 42 is the reference split.
 
 ## Outputs and paper mapping
 
-Paths below are relative to the results directory.
+Paths below are relative to the analysis results directory unless stated otherwise.
 
-| Paper output | Where to find it |
-| --- | --- |
-| Table 1 regional totals | Section 2: `tables/table_1_dataset.csv`. Sex counts are reported separately and are not generated here. |
-| Table 2 donor counts | Section 5: `tables/table_2_primary_reference.csv`. |
-| Table 3 five-split performance | Section 5: primary rows of `tables/table_3_split_sensitivity.csv`; MAE/RMSE summary cell after Section 6. All individual split metrics are in `tables/all_split_metrics.csv`. |
-| Figure 2 reference prediction | `figures/figure_2_primary_prediction.png` and `.svg`; seed-42 values and intervals are in `table_2_primary_reference.csv`. |
-| Figure 3 sensitivity | `figures/figure_3_sensitivity.png` and `.svg`; all five splits and both target-selection approaches. |
+| Paper output | Generated output |
+|---|---|
+| Table 1 | Regional totals: `tables/table_1_dataset.csv`. Sex counts: repository file `verification/table_1_verified.csv`. |
+| Table 2 | `tables/table_2_primary_reference.csv`. |
+| Table 3 | Primary rows of `tables/table_3_split_sensitivity.csv`, plus the MAE/RMSE summary cell after Section 6. |
+| Figure 1: reference prediction | `figures/figure_2_primary_prediction.png` and `.svg`. |
+| Figure 2: sensitivity | `figures/figure_3_sensitivity.png` and `.svg`. |
 
-Section 6 generates figures; the final cell refines their layouts. Section 7 exports settings and software records. Audit files retain donor partitions, selected genes, and tuning losses. Models and predictions are exported separately.
+Output filenames retain their original numbering. Section 6 generates figures; the final cell refines their layouts.
 
-Download `/content/GTEx_Report.zip` for final figure layouts. `/content/GTEx_Arai_Results.zip` includes models and predictions but is assembled before the final layout updates.
+Download `/content/GTEx_Report.zip` for final figure layouts. `/content/GTEx_Arai_Results.zip` contains models, predictions, and audit records but is assembled before the final layout updates.
+
+## Verify Table 1
+
+The standalone script uses Python’s standard library:
+
+```bash
+python verify_table1.py --archive /path/to/gene_reads_GTEx.zip
+```
+
+Without `--archive`, it downloads the exact release. In Colab, upload the script and run:
+
+```python
+!python /content/verify_table1.py --archive /content/gene_reads_GTEx.zip --output-dir /content/table1_verification
+```
+
+Public metadata inputs:
+
+- [Subject phenotypes](https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SubjectPhenotypesDS.txt)
+- [SEX data dictionary](https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SubjectPhenotypesDD.xlsx)
+- [Sample attributes](https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SampleAttributesDS.txt)
+
+The script verifies hashes, matches donor identifiers to `SUBJID`, matches samples to `SAMPID`, checks tissue labels, and counts distinct donors using `SEX` codes 1 for male and 2 for female. Invalid, unmatched, or duplicate records stop verification.
+
+All 12 regional rows matched the paper. Verification does not retrain prediction models.
 
 ## Analysis version
 
-Documented notebook version: [commit c2123c2ca39d82e53c32b2bf0442428420ba09a6](https://github.com/ellamichele/BMEN600Group23/commit/c2123c2ca39d82e53c32b2bf0442428420ba09a6). Record the actual final submitted commit in the paper's Data and Code Availability statement after uploading final revisions.
+The original fitted analysis is documented in [commit c2123c2ca39d82e53c32b2bf0442428420ba09a6](https://github.com/ellamichele/BMEN600Group23/commit/c2123c2ca39d82e53c32b2bf0442428420ba09a6). Documentation and Table 1 verification updates preserve its modelling code and saved prediction outputs. The final submitted commit must be identified in the paper’s Data and Code Availability statement.
